@@ -1,0 +1,121 @@
+name: Container vulnerability remediation
+
+on:
+  schedule:
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'remediation-api/**'
+      - '.github/workflows/image-remediation.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: image-remediation-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Test remediation logic
+        run: python3 -m unittest discover -s remediation-api -p 'test_*.py' -v
+      - name: Build image
+        run: docker build --pull --no-cache -t remediation-api:test remediation-api
+      - name: Test API
+        run: bash remediation-api/smoke-test.sh
+      - uses: aquasecurity/setup-trivy@3fb12ec12f41e471780db15c232d5dd185dcb514 # v0.2.6
+        with:
+          version: v0.77.0
+      - name: Scan image
+        run: trivy image --scanners vuln --severity HIGH,CRITICAL --format json --output scan.json remediation-api:test
+      - name: Enforce vulnerability gate
+        run: python3 remediation-api/remediate.py gate scan.json
+      - name: Upload scan
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: pr-image-scan
+          path: scan.json
+          if-no-files-found: warn
+
+  remediate:
+    if: github.event_name != 'pull_request' && github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Test remediation logic
+        run: python3 -m unittest discover -s remediation-api -p 'test_*.py' -v
+      - uses: aquasecurity/setup-trivy@3fb12ec12f41e471780db15c232d5dd185dcb514 # v0.2.6
+        with:
+          version: v0.77.0
+      - name: Update pinned base images
+        run: python3 remediation-api/remediate.py bases
+      - name: Build candidate
+        run: docker build --pull --no-cache -t remediation-api:test remediation-api
+      - name: Scan candidate
+        run: trivy image --scanners vuln --severity HIGH,CRITICAL --format json --output initial-scan.json remediation-api:test
+      - name: Propose fixable OS package updates
+        run: python3 remediation-api/remediate.py patch initial-scan.json
+      - name: Rebuild patched image
+        run: docker build --pull --no-cache -t remediation-api:test remediation-api
+      - name: Scan patched image
+        run: trivy image --scanners vuln --severity HIGH,CRITICAL --format json --output final-scan.json remediation-api:test
+      - name: Test API compatibility
+        run: bash remediation-api/smoke-test.sh
+      - name: Enforce vulnerability gate
+        run: python3 remediation-api/remediate.py gate final-scan.json
+      - name: Open or update a reviewed pull request
+        uses: peter-evans/create-pull-request@271a8d0340265f705b14b6d32b9829c1cb33d45e # v7.0.8
+        with:
+          branch: automation/dotnet-image-remediation
+          delete-branch: true
+          add-paths: remediation-api/Dockerfile
+          commit-message: Update and remediate .NET base images
+          title: Update and remediate .NET base images
+          body: |
+            Automated base digest and OS package update. The candidate passed the API smoke tests and a high/critical Trivy scan at the time of this run.
+            Review the Dockerfile and workflow artifacts before merging; findings and package repositories can change.
+      - name: Save diagnostic files
+        if: always()
+        run: |
+          mkdir -p diagnostics
+          cp remediation-api/Dockerfile diagnostics/Dockerfile
+          for report in initial-scan.json final-scan.json; do
+            if [ -f "$report" ]; then cp "$report" diagnostics/; fi
+          done
+      - name: Upload diagnostic files
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: image-remediation-diagnostics
+          path: diagnostics/
+          if-no-files-found: warn
+      - name: Flag failures for review
+        if: failure()
+        uses: actions/github-script@60a0d83039c74a4aee543508d2ffcb1c3799cdea # v7.0.1
+        with:
+          script: |
+            const {owner, repo} = context.repo;
+            const title = 'Container remediation requires review';
+            const run = `${context.serverUrl}/${owner}/${repo}/actions/runs/${context.runId}`;
+            const body = `The automated image update, scan, or compatibility checks failed. Review the [workflow logs and diagnostic artifact](${run}) for high/critical findings, unavailable fixes, or build/test failures. No new remediation PR was created for this run.`;
+            const issues = await github.paginate(github.rest.issues.listForRepo, {
+              owner, repo, state: 'open', creator: 'github-actions[bot]', per_page: 100
+            });
+            const issue = issues.find(item => !item.pull_request && item.title === title);
+            if (issue) {
+              await github.rest.issues.createComment({owner, repo, issue_number: issue.number, body});
+            } else {
+              await github.rest.issues.create({owner, repo, title, body});
+            }
