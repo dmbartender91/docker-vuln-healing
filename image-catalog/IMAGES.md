@@ -1,6 +1,6 @@
 # Lowest-vulnerability official .NET images
 
-Last updated: 2026-12-16T02:42:59Z. Sorted by critical, then high, medium, low.
+Last updated: 2026-12-16T02:54:08Z. Sorted by critical, then high, medium, low.
 
 | Rank | Image | Critical | High | Medium | Low | Unknown |
 |-----:|-------|---------:|-----:|-------:|----:|--------:|
