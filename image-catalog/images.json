@@ -1,0 +1,341 @@
+{
+  "generated": "2026-12-16T02:42:59Z",
+  "images": [
+    {
+      "image": "mcr.microsoft.com/dotnet/aspnet:10.0-alpine3.25",
+      "counts": {
+        "CRITICAL": 0,
+        "HIGH": 0,
+        "MEDIUM": 0,
+        "LOW": 0,
+        "UNKNOWN": 0
+      },
+      "total": 0,
+      "rank": 1
+    },
+    {
+      "image": "mcr.microsoft.com/dotnet/aspnet:10.0-azurelinux3.0",
+      "counts": {
+        "CRITICAL": 0,
+        "HIGH": 0,
+        "MEDIUM": 0,
+        "LOW": 0,
+        "UNKNOWN": 0
+      },
+      "total": 0,
+      "rank": 2
+    },
+    {
+      "image": "mcr.microsoft.com/dotnet/aspnet:10.0-azurelinux3.0-distroless",
+      "counts": {
+        "CRITICAL": 0,
+        "HIGH": 0,
+        "MEDIUM": 0,
+        "LOW": 0,
+        "UNKNOWN": 0
+      },
+      "total": 0,
+      "rank": 3
+    },
+    {
+      "image": "mcr.microsoft.com/dotnet/aspnet:10.0-azurelinux4.0",
+      "counts": {
+        "CRITICAL": 0,
+        "HIGH": 0,
+        "MEDIUM": 0,
+        "LOW": 0,
+        "UNKNOWN": 0
+      },
+      "total": 0,
+      "rank": 4
+    },
+    {
+      "image": "mcr.microsoft.com/dotnet/aspnet:10.0-azurelinux4.0-distroless",
+      "counts": {
+        "CRITICAL": 0,
+        "HIGH": 0,
+        "MEDIUM": 0,
+        "LOW": 0,
+        "UNKNOWN": 0
+      },
+      "total": 0,
+      "rank": 5
+    },
+    {
+      "image": "mcr.microsoft.com/dotnet/runtime:10.0-alpine3.25",
+      "counts": {
+        "CRITICAL": 0,
+        "HIGH": 0,
+        "MEDIUM": 0,
+        "LOW": 0,
+        "UNKNOWN": 0
+      },
+      "total": 0,
+      "rank": 6
+    },
+    {
+      "image": "mcr.microsoft.com/dotnet/runtime:10.0-azurelinux3.0",
+      "counts": {
+        "CRITICAL": 0,
+        "HIGH": 0,
+        "MEDIUM": 0,
+        "LOW": 0,
+        "UNKNOWN": 0
+      },
+      "total": 0,
+      "rank": 7
+    },
+    {
+      "image": "mcr.microsoft.com/dotnet/runtime:10.0-azurelinux3.0-distroless",
+      "counts": {
+        "CRITICAL": 0,
+        "HIGH": 0,
+        "MEDIUM": 0,
+        "LOW": 0,
+        "UNKNOWN": 0
+      },
+      "total": 0,
+      "rank": 8
+    },
+    {
+      "image": "mcr.microsoft.com/dotnet/runtime:10.0-azurelinux4.0",
+      "counts": {
+        "CRITICAL": 0,
+        "HIGH": 0,
+        "MEDIUM": 0,
+        "LOW": 0,
+        "UNKNOWN": 0
+      },
+      "total": 0,
+      "rank": 9
+    },
+    {
+      "image": "mcr.microsoft.com/dotnet/runtime:10.0-azurelinux4.0-distroless",
+      "counts": {
+        "CRITICAL": 0,
+        "HIGH": 0,
+        "MEDIUM": 0,
+        "LOW": 0,
+        "UNKNOWN": 0
+      },
+      "total": 0,
+      "rank": 10
+    },
+    {
+      "image": "mcr.microsoft.com/dotnet/aspnet:10.0-noble-chiseled",
+      "counts": {
+        "CRITICAL": 0,
+        "HIGH": 0,
+        "MEDIUM": 23,
+        "LOW": 0,
+        "UNKNOWN": 0
+      },
+      "total": 23,
+      "rank": 11
+    },
+    {
+      "image": "mcr.microsoft.com/dotnet/runtime:10.0-noble-chiseled",
+      "counts": {
+        "CRITICAL": 0,
+        "HIGH": 0,
+        "MEDIUM": 23,
+        "LOW": 0,
+        "UNKNOWN": 0
+      },
+      "total": 23,
+      "rank": 12
+    },
+    {
+      "image": "mcr.microsoft.com/dotnet/aspnet:10.0-resolute-chiseled",
+      "counts": {
+        "CRITICAL": 0,
+        "HIGH": 0,
+        "MEDIUM": 35,
+        "LOW": 0,
+        "UNKNOWN": 0
+      },
+      "total": 35,
+      "rank": 13
+    },
+    {
+      "image": "mcr.microsoft.com/dotnet/runtime:10.0-resolute-chiseled",
+      "counts": {
+        "CRITICAL": 0,
+        "HIGH": 0,
+        "MEDIUM": 35,
+        "LOW": 0,
+        "UNKNOWN": 0
+      },
+      "total": 35,
+      "rank": 14
+    },
+    {
+      "image": "mcr.microsoft.com/dotnet/aspnet:10.0",
+      "counts": {
+        "CRITICAL": 0,
+        "HIGH": 0,
+        "MEDIUM": 40,
+        "LOW": 5,
+        "UNKNOWN": 0
+      },
+      "total": 45,
+      "rank": 15
+    },
+    {
+      "image": "mcr.microsoft.com/dotnet/aspnet:10.0-noble",
+      "counts": {
+        "CRITICAL": 0,
+        "HIGH": 0,
+        "MEDIUM": 40,
+        "LOW": 5,
+        "UNKNOWN": 0
+      },
+      "total": 45,
+      "rank": 16
+    },
+    {
+      "image": "mcr.microsoft.com/dotnet/runtime:10.0",
+      "counts": {
+        "CRITICAL": 0,
+        "HIGH": 0,
+        "MEDIUM": 40,
+        "LOW": 5,
+        "UNKNOWN": 0
+      },
+      "total": 45,
+      "rank": 17
+    },
+    {
+      "image": "mcr.microsoft.com/dotnet/runtime:10.0-noble",
+      "counts": {
+        "CRITICAL": 0,
+        "HIGH": 0,
+        "MEDIUM": 40,
+        "LOW": 5,
+        "UNKNOWN": 0
+      },
+      "total": 45,
+      "rank": 18
+    },
+    {
+      "image": "mcr.microsoft.com/dotnet/aspnet:10.0-resolute",
+      "counts": {
+        "CRITICAL": 0,
+        "HIGH": 0,
+        "MEDIUM": 48,
+        "LOW": 5,
+        "UNKNOWN": 8
+      },
+      "total": 61,
+      "rank": 19
+    },
+    {
+      "image": "mcr.microsoft.com/dotnet/runtime:10.0-resolute",
+      "counts": {
+        "CRITICAL": 0,
+        "HIGH": 0,
+        "MEDIUM": 48,
+        "LOW": 5,
+        "UNKNOWN": 8
+      },
+      "total": 61,
+      "rank": 20
+    },
+    {
+      "image": "mcr.microsoft.com/dotnet/aspnet:10.0-alpine",
+      "counts": {
+        "CRITICAL": 0,
+        "HIGH": 3,
+        "MEDIUM": 0,
+        "LOW": 0,
+        "UNKNOWN": 0
+      },
+      "total": 3,
+      "rank": 21
+    },
+    {
+      "image": "mcr.microsoft.com/dotnet/aspnet:10.0-alpine3.24",
+      "counts": {
+        "CRITICAL": 0,
+        "HIGH": 3,
+        "MEDIUM": 0,
+        "LOW": 0,
+        "UNKNOWN": 0
+      },
+      "total": 3,
+      "rank": 22
+    },
+    {
+      "image": "mcr.microsoft.com/dotnet/runtime:10.0-alpine",
+      "counts": {
+        "CRITICAL": 0,
+        "HIGH": 3,
+        "MEDIUM": 0,
+        "LOW": 0,
+        "UNKNOWN": 0
+      },
+      "total": 3,
+      "rank": 23
+    },
+    {
+      "image": "mcr.microsoft.com/dotnet/runtime:10.0-alpine3.24",
+      "counts": {
+        "CRITICAL": 0,
+        "HIGH": 3,
+        "MEDIUM": 0,
+        "LOW": 0,
+        "UNKNOWN": 0
+      },
+      "total": 3,
+      "rank": 24
+    },
+    {
+      "image": "mcr.microsoft.com/dotnet/runtime:10.0-alpine3.23",
+      "counts": {
+        "CRITICAL": 0,
+        "HIGH": 21,
+        "MEDIUM": 14,
+        "LOW": 10,
+        "UNKNOWN": 0
+      },
+      "total": 45,
+      "rank": 25
+    },
+    {
+      "image": "mcr.microsoft.com/dotnet/aspnet:10.0-alpine3.23",
+      "counts": {
+        "CRITICAL": 2,
+        "HIGH": 32,
+        "MEDIUM": 20,
+        "LOW": 11,
+        "UNKNOWN": 0
+      },
+      "total": 65,
+      "rank": 26
+    },
+    {
+      "image": "mcr.microsoft.com/dotnet/runtime:10.0-alpine3.22",
+      "counts": {
+        "CRITICAL": 2,
+        "HIGH": 44,
+        "MEDIUM": 38,
+        "LOW": 43,
+        "UNKNOWN": 0
+      },
+      "total": 127,
+      "rank": 27
+    },
+    {
+      "image": "mcr.microsoft.com/dotnet/aspnet:10.0-alpine3.22",
+      "counts": {
+        "CRITICAL": 4,
+        "HIGH": 58,
+        "MEDIUM": 44,
+        "LOW": 44,
+        "UNKNOWN": 0
+      },
+      "total": 150,
+      "rank": 28
+    }
+  ]
+}
