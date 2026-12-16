@@ -46,4 +46,7 @@ tags (.NET 10 only) from the official registry, scans each with Trivy, and commi
 ranked list to `image-catalog/IMAGES.md` and `image-catalog/images.json`
 (fewest critical, then high, medium, low). The images are published on
 `mcr.microsoft.com`; Docker Hub's `microsoft/dotnet` repos are deprecated.
+List images with no critical/high findings from the committed catalog with
+`python3 image-catalog/catalog.py clean`, or scan locally (needs Trivy) with
+`python3 image-catalog/catalog.py evaluate`; both accept `--severity`.
 Test locally with `python3 -m unittest discover -s image-catalog -p 'test_*.py'`.

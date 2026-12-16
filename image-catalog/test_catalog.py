@@ -28,6 +28,11 @@ class CatalogTests(unittest.TestCase):
             self.assertEqual([e["image"] for e in r], ["b", "a", "c"])
             self.assertIn("`b`", (d / "o.md").read_text())
 
+    def test_clean_images(self):
+        entries = [{"image": "a", "counts": {"CRITICAL": 0, "HIGH": 0, "LOW": 5}},
+                   {"image": "b", "counts": {"CRITICAL": 0, "HIGH": 1}}]
+        self.assertEqual(catalog.clean_images(entries, ["CRITICAL", "HIGH"]), ["a"])
+
 
 if __name__ == "__main__":
     unittest.main()

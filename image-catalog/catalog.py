@@ -4,10 +4,17 @@
 Usage:
   catalog.py tags  [--major N]                  print candidate image references
   catalog.py build SCAN_DIR OUT_JSON OUT_MD     rank Trivy JSON scans (<scan_dir>/*.json)
+  catalog.py clean [JSON] [--severity CRITICAL,HIGH]
+                                                list images from a built catalog with none
+                                                of the given severities (exit 1 if none)
+  catalog.py evaluate [--major N] [--severity CRITICAL,HIGH]
+                                                scan each candidate locally with Trivy and
+                                                print CLEAN/DIRTY (exit 1 if none clean)
 """
 import argparse
 import json
 import re
+import subprocess
 import sys
 import urllib.request
 from datetime import datetime, timezone
@@ -84,6 +91,23 @@ def build(scan_dir, out_json, out_md, now=None):
     return entries
 
 
+def clean_images(entries, severities):
+    return [e["image"] for e in entries if all(e["counts"].get(s, 0) == 0 for s in severities)]
+
+
+def is_clean(image, severities):
+    r = subprocess.run(
+        ["trivy", "image", "--quiet", "--scanners", "vuln", "--severity", ",".join(severities),
+         "--exit-code", "1", image], capture_output=True)
+    if r.returncode not in (0, 1):
+        sys.exit(f"trivy failed for {image}: {r.stderr.decode()[-300:]}")
+    return r.returncode == 0
+
+
+def sev_list(value):
+    return [v.strip().upper() for v in value.split(",") if v.strip()]
+
+
 def main(argv=None):
     p = argparse.ArgumentParser()
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -93,8 +117,28 @@ def main(argv=None):
     b.add_argument("scan_dir")
     b.add_argument("out_json")
     b.add_argument("out_md")
+    c = sub.add_parser("clean")
+    c.add_argument("json", nargs="?", default=str(Path(__file__).with_name("images.json")))
+    c.add_argument("--severity", default="CRITICAL,HIGH")
+    e = sub.add_parser("evaluate")
+    e.add_argument("--major", type=int, default=10)
+    e.add_argument("--severity", default="CRITICAL,HIGH")
     a = p.parse_args(argv)
-    if a.cmd == "tags":
+    if a.cmd == "clean":
+        images = clean_images(json.loads(Path(a.json).read_text())["images"], sev_list(a.severity))
+        print("\n".join(images))
+        sys.exit(0 if images else 1)
+    elif a.cmd == "evaluate":
+        sevs = sev_list(a.severity)
+        found = False
+        for repo in REPOS:
+            for tag in select_tags(fetch_tags(repo), a.major):
+                image = f"{REGISTRY}/{repo}:{tag}"
+                ok = is_clean(image, sevs)
+                found = found or ok
+                print(("CLEAN " if ok else "DIRTY ") + image, flush=True)
+        sys.exit(0 if found else 1)
+    elif a.cmd == "tags":
         for repo in REPOS:
             for tag in select_tags(fetch_tags(repo), a.major):
                 print(f"{REGISTRY}/{repo}:{tag}")
