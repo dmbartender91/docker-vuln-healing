@@ -38,3 +38,12 @@ no available fix, or cannot be fixed by the configured repositories. They
 require manual review. Only the final runtime image is scanned, not the SDK
 build stage; smoke tests are limited and do not establish full compatibility.
 No change is merged or deployed automatically.
+## .NET image vulnerability catalog
+
+The **.NET image vulnerability catalog** workflow runs weekly (and manually on
+the default branch). It lists the stable `dotnet/aspnet` and `dotnet/runtime`
+tags (.NET 10 only) from the official registry, scans each with Trivy, and commits a
+ranked list to `image-catalog/IMAGES.md` and `image-catalog/images.json`
+(fewest critical, then high, medium, low). The images are published on
+`mcr.microsoft.com`; Docker Hub's `microsoft/dotnet` repos are deprecated.
+Test locally with `python3 -m unittest discover -s image-catalog -p 'test_*.py'`.
